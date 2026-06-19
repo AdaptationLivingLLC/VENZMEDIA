@@ -25,6 +25,7 @@ const NAV_ITEMS = [
     {label:'Media Buy', icon:'📺', href:'media-buy.html'},
   ]},
   {id:'ai', label:'AI Platform', href:'ai-platform.html', highlight:true},
+  {id:'pricing', label:'Pricing', href:'pricing.html'},
   {id:'work', label:'Case Studies', href:'case-studies.html'},
   {id:'contact', label:'Contact Us', href:'contact.html'},
   {id:'blog', label:'Blog', href:'blog.html'},
