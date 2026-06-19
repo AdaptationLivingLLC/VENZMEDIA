@@ -1,91 +1,93 @@
 # Venz Media — Rebuilt & Supercharged by Adaptive AI
 
-A brand-new, modern rebuild of [venzmedia.com](https://www.venzmedia.com) — same brand,
-same colors, same logo, brought into 2026 and wired with a working AI layer.
-
-Built for **David @ Venz Media** to demonstrate what every one of his clients' sites
-could become on **Adaptive AI** — no more WordPress, no more missed calls.
+A brand-new, modern, **multi-page** rebuild of [venzmedia.com](https://www.venzmedia.com) —
+same brand, same colors, his real logo — brought into 2026 and wired with a working AI layer
+and the full **Adaptive AI** platform offering that David can resell and run for his clients.
 
 ---
 
-## ✨ What's in here
+## 🗂️ Pages (real multi-page site)
 
-A **single self-contained `index.html`** (plus an `assets/` folder). No build step, no
-dependencies, no server required. Double-click it and it runs.
-
-| Feature | Status |
+| File | Page |
 |---|---|
-| Pixel-familiar Venz Media branding (navy/blue/magenta, Archivo + Poppins, real logo) | ✅ Live |
-| Sticky nav + mobile menu + Services dropdown | ✅ Live |
-| Hero matching their "CREATIVE / MARKETING / AGENCY" lockup | ✅ Live |
-| All 6 real services (Digital, Branding, Creative Content, Social, Consulting, Media Buy) | ✅ Live |
-| Animated stats, value pills, scrolling marquee bands | ✅ Live |
-| Real client logo wall (16 of their actual clients) | ✅ Live |
-| Testimonials, process, full footer w/ all 8 city markets | ✅ Live |
-| **Working AI chat assistant** (lead-capture flow → webhook) | ✅ Live |
-| **Multi-step "Book a Demo" funnel** (qualify → capture → confirm) | ✅ Live |
-| **Validated contact form** (→ webhook) | ✅ Live |
-| **AI Voice Receptionist** section + click-to-call | ✅ Live |
+| `index.html` | Home |
+| `ai-platform.html` | **Adaptive AI Platform** (the reseller/offering hub) |
+| `digital-service.html` | Digital Service |
+| `branding.html` | Branding |
+| `creative-content.html` | Creative Content |
+| `social-media.html` | Social Media |
+| `consulting.html` | Consulting |
+| `media-buy.html` | Media Buy |
+| `case-studies.html` | Case Studies (filterable, real clients) |
+| `blog.html` | Blog (real article titles + categories) |
+| `contact.html` | Contact (real HQ address + map + full form) |
 
-Every lead from the chat bot, the funnel, and the contact form is:
-1. saved to `localStorage` (never lost), **and**
-2. POSTed as JSON to your GoHighLevel webhook (once you set it — see below).
+Every page shares **one design system** (`assets/site.css`) and **one engine**
+(`assets/site.js`). The header, footer, AI chat widget, and "Book a Demo" funnel are
+injected by `site.js` on every page, so the whole site stays perfectly consistent and
+is trivial to update in one place.
+
+## 🤖 Adaptive AI offerings woven throughout
+
+Front-and-center on the home page and the dedicated `ai-platform.html`, plus a tailored
+"Powered by Adaptive AI" section on every service page:
+**AI Employees** (voice/chat/SMS agents) · **Custom Websites & Funnels** · **AI-Powered SEO** ·
+**Social Media Marketing** · **Reputation Manager** · **Missed-Call Text-Back** · **All-in-One CRM** ·
+**Email & SMS Campaigns** · **Online Booking & Payments** · **Analytics Dashboard**.
+
+## ✨ Working features (no placeholders)
+
+- **AI chat assistant** (every page) — answers questions + runs a real lead-capture flow.
+- **Multi-step "Book a Demo" funnel** — qualify → capture → confirm.
+- **Validated forms** (contact + newsletter) → webhook.
+- **Live AI phone demo**, animated counters, scroll reveals, filterable case studies, FAQ accordions.
+- Every lead (chat, funnel, form) is saved to `localStorage` **and** POSTed to your GHL webhook.
 
 ---
 
-## 🚀 How to open it right now
+## 🚀 Open it now
 
-- **Locally:** double-click `index.html`, or drag it into any browser.
-- **Share a link instantly:** drop the folder on [Netlify Drop](https://app.netlify.com/drop) or push to GitHub Pages.
+- **Locally:** double-click `index.html` (all pages link relatively, so navigation works offline).
+- **Instant live link:** drop the whole folder on [Netlify Drop](https://app.netlify.com/drop), or push to GitHub Pages.
 
-## 📦 Put it in GitHub
+## 📦 GitHub
 
 ```bash
 cd "venzmedia-rebuild"
-git init && git add . && git commit -m "Venz Media rebuild"
-gh repo create venzmedia-site --public --source=. --push   # needs gh CLI logged in
+git add . && git commit -m "Update"
+gh repo create venzmedia-site --public --source=. --push   # gh CLI logged in
 ```
-
-Then turn on **Settings → Pages → Deploy from branch → main** for a free live URL.
+Then **Settings → Pages → Deploy from branch → main** for a free URL.
 
 ---
 
-## 🔌 Going live in GoHighLevel (GHL)
+## 🔌 Go live in GoHighLevel (GHL)
 
-1. **Embed the page**
-   GHL → **Sites → Funnels/Websites → New** → add a **Custom Code / Blank** page →
-   paste the entire contents of `index.html`.
-   *(Upload the `assets/` images to GHL Media Library and swap the `assets/...` paths
-   for their hosted URLs, or keep the folder alongside the file if hosting elsewhere.)*
-
-2. **Connect leads to GHL** — open `index.html`, find the `CONFIG` block near the bottom:
+1. **Connect leads** — open `assets/site.js`, edit the `CONFIG` block at the top:
    ```js
    const CONFIG = {
      GHL_WEBHOOK: "",            // ← paste your GHL Inbound Webhook URL
-     PHONE: "+16024764877",      // ← swap for your GHL AI voice-agent number
-     BRAND: "Venz Media"
+     PHONE: "+16024764877",      // ← your GHL AI voice-agent number
+     ...
    };
    ```
-   - **GHL_WEBHOOK:** GHL → **Automation → Workflows → New → Trigger: Inbound Webhook** →
-     copy the URL → paste it here. Every form/chat/funnel lead lands in that workflow
-     (map fields: `name`, `email`, `phone`, `business`, `service`, `budget`, `source`, `interest`, `timeline`).
-   - **PHONE:** put your **GHL AI voice agent number** here. Then every "Call Now" /
-     click-to-call routes the caller straight to the AI receptionist that books appointments.
+   - **GHL_WEBHOOK:** GHL → Automation → Workflows → New → Trigger **Inbound Webhook** → copy the URL.
+     Lead fields posted: `name, email, phone, business, service/interest, budget, timeline, help, source`.
+   - **PHONE:** your GHL AI voice-agent number — every "Call Now" / click-to-call routes to it.
+2. **Embed pages** — recreate each `.html` as a page in a GHL Funnel/Website (paste into a Custom-Code/Blank
+   page), and upload the `assets/` images to the GHL Media Library (swap the `assets/...` paths for hosted URLs),
+   or host the whole folder on Netlify/GitHub Pages and point the domain at it.
 
-3. **AI voice agent** — point the GHL number's inbound call to your Conversation AI /
-   voice agent workflow. The site is already built to drive calls to it.
-
-> Leave `GHL_WEBHOOK` blank to run in **demo mode** — the bot, funnel, and form all work and
-> show success screens; leads just log to the browser console + localStorage instead of posting.
+> Leave `GHL_WEBHOOK` blank to run in **demo mode** — chat, funnel, and forms all work and show
+> success screens; leads just log to the console + localStorage.
 
 ---
 
 ## 🎨 Brand reference (pulled from the live site)
 
-- **Navy:** `#001729` · `#002E53` · `#00447A`
-- **Accent blue:** `#3481C0`  ·  **Magenta:** `#CC3366`
-- **Fonts:** Archivo (display) · Poppins (body) · Jost (eyebrows) — all via Google Fonts
-- **Logo:** `assets/venzmedia-logo-white.webp` (their actual white logo)
+- **Navy:** `#001729` · `#002E53` · `#00447A` — **Accent blue:** `#3481C0` — **Magenta:** `#CC3366`
+- **Fonts:** Archivo (display) · Poppins (body) · Jost (eyebrows)
+- **Logo:** `assets/venzmedia-logo.png` (David's new neon-bulb logo, background knocked out to transparent)
 
 ---
 
